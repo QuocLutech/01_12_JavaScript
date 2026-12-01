@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --text: #1f2937;
+        --primary: #6d28d9;
+        --muted: #9ca3af;
+        --danger: #ef4444;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      body {
+        margin: 0;
+        padding: 48px 16px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .todo-card {
+        width: 100%;
+        max-width: 480px;
+        background: #fff;
+        padding: 24px;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+      .todo-list {
+        list-style: none;
+        padding: 0;
+      }
+      .todo-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .todo-list li span {
+        flex: 1;
+      }
+      .todo-list li.done span {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .filter {
+        display: flex;
+        gap: 8px;
+        margin: 16px 0;
+      }
+      .filter button {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #fff;
+        cursor: pointer;
+      }
+      .filter button.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+      .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 24px 0;
+      }
+      .todo-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+      }
+      #clearDone {
+        background: none;
+        border: 0;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      #clearDone:hover {
+        color: var(--danger);
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="todo-card">
+      <h1>Todo List</h1>
+
+      <form id="toDoForm" class="todo-form">
+        <input
+          type="text"
+          id="toDoInput"
+          class="todo-input"
+          placeholder="Bạn cần làm gì?"
+          required
+        />
+        <button type="submit">Thêm</button>
+      </form>
+
+      <div class="filter" id="filterGroup">
+        <button type="button" data-filter="all" class="active">Tất cả</button>
+        <button type="button" data-filter="pending">Chưa xong</button>
+        <button type="button" data-filter="done">Đã xong</button>
+      </div>
+
+      <ul class="todo-list" id="toDoList"></ul>
+      <p class="empty" id="emptyMsg" hidden>Chưa có công việc nào.</p>
+
+      <footer class="todo-footer">
+        <span id="countText"></span>
+        <button type="button" id="clearDone" hidden>Xóa việc đã xong</button>
+      </footer>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
